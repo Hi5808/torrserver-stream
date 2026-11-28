@@ -3,12 +3,12 @@
     - Seerr:
         icon: jellyseerr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:5055
-        description: Optional. ./up.sh --profile apps
+        description: Search and request
 
     - Jellyfin:
         icon: jellyfin.png
         href: http://{{HOMEPAGE_VAR_HOST}}:8096
-        description: Optional. ./up.sh --profile apps
+        description: Library
 
 - Stream:
     - TorrServer:
@@ -20,19 +20,19 @@
     - Sonarr:
         icon: sonarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:8989
-        description: Optional. ./up.sh --profile apps
+        description: TV
 
     - Radarr:
         icon: radarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:7878
-        description: Optional. ./up.sh --profile apps
+        description: Movies
 
     - Prowlarr:
         icon: prowlarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:9696
-        description: Optional. ./up.sh --profile apps
+        description: Indexers
 
     - Transmission:
         icon: transmission.png
         href: http://{{HOMEPAGE_VAR_HOST}}:9091
-        description: Optional. ./up.sh --profile apps
+        description: Downloads

@@ -1,6 +1,6 @@
 # TorrServer stream
 
-TorrServer with its built-in player, a proxy in front of it, and the Homepage dashboard. `./up.sh` starts only those. Seerr, Jellyfin, Sonarr, Radarr, Prowlarr, Transmission, FlareSolverr, and the stream bridge stay off until they are requested.
+TorrServer with its built-in player, a proxy in front of it, and the Homepage dashboard. `./up.sh` starts only those. The other cards stay off until their Install button is used.
 
 ## Run
 
@@ -15,13 +15,16 @@ The first run writes `.env` and stops. Set `BIND_IP`, and add that host with por
 - Homepage: `http://BIND_IP:7575/`
 - Player: `http://BIND_IP:8090/`
 
-The other dashboard cards are optional. Start them with:
+Each other card has an Install button. That starts only that app:
 
-```sh
-./up.sh --profile apps
-```
+- Seerr `:5055`. This also starts the stream bridge, which is not a card. The bridge is what hands a Seerr request to TorrServer. It searches through Prowlarr, so Prowlarr has to be installed too before a request can stream.
+- Jellyfin `:8096`
+- Sonarr `:8989`
+- Radarr `:7878`
+- Prowlarr `:9696`. This also starts FlareSolverr on `:8191`.
+- Transmission `:9091`
 
-That adds Seerr on `:5055`, Jellyfin on `:8096`, Sonarr on `:8989`, Radarr on `:7878`, Prowlarr on `:9696`, Transmission on `:9091`, FlareSolverr on `:8191`, and the stream bridge on `:8765`. The cards open those ports after the profile is started.
+The same step from a shell is `./up.sh --profile seerr`, with the profile name of that one app.
 
 TorrServer is not published on its own port. The dashboard card opens the player. The notes under the card explain **Open link** and **Play using VLC**. A **HUD** button in the footer switches the cyberpunk skin off and back on. Homepage is pinned to v2.8.0.
 

@@ -82,14 +82,86 @@
     card.insertAdjacentElement("afterend", box);
   }
 
+  var OPTIONAL = {
+    Seerr: "seerr",
+    Jellyfin: "jellyfin",
+    Sonarr: "sonarr",
+    Radarr: "radarr",
+    Prowlarr: "prowlarr",
+    Transmission: "transmission",
+  };
+
+  function installerBase() {
+    return location.protocol + "//" + location.hostname + ":8780";
+  }
+
+  function placeInstallButtons() {
+    var cards = document.querySelectorAll("li.service[data-name]");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var id = OPTIONAL[card.getAttribute("data-name")];
+      if (!id || card.querySelector(".card-install")) continue;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "card-install";
+      button.textContent = "Install";
+      button.dataset.app = id;
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var target = event.currentTarget;
+        target.disabled = true;
+        target.textContent = "Installing";
+        fetch(installerBase() + "/install/" + target.dataset.app, { method: "POST" })
+          .then(function (response) { return response.json(); })
+          .then(function (body) {
+            applyStatus(body);
+            if (!body.ok) {
+              target.disabled = false;
+              target.textContent = "Install";
+            }
+          })
+          .catch(function () {
+            target.disabled = false;
+            target.textContent = "Install";
+          });
+      });
+      card.appendChild(button);
+    }
+  }
+
+  function applyStatus(body) {
+    var buttons = document.querySelectorAll(".card-install");
+    for (var i = 0; i < buttons.length; i++) {
+      var button = buttons[i];
+      if (body[button.dataset.app]) {
+        button.disabled = true;
+        button.textContent = "Installed";
+      }
+    }
+  }
+
+  function refreshStatus() {
+    fetch(installerBase() + "/status")
+      .then(function (response) { return response.json(); })
+      .then(applyStatus)
+      .catch(function () {});
+  }
+
+  function paint() {
+    placeNotes();
+    placeInstallButtons();
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", wait);
   } else {
     wait();
   }
 
-  placeNotes();
-  new MutationObserver(placeNotes).observe(document.documentElement, {
+  paint();
+  refreshStatus();
+  new MutationObserver(paint).observe(document.documentElement, {
     childList: true,
     subtree: true,
   });

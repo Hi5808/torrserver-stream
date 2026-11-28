@@ -13,7 +13,7 @@ x-common: &common
 services:
   transmission:
     <<: *common
-    profiles: [apps]
+    profiles: [transmission]
     image: lscr.io/linuxserver/transmission:4.0.6
     environment:
       PUID: ${PUID}
@@ -31,7 +31,7 @@ services:
 
   jellyfin:
     <<: *common
-    profiles: [apps]
+    profiles: [jellyfin]
     image: lscr.io/linuxserver/jellyfin:10.9.11
     volumes:
       - ${CONFIG_ROOT}/jellyfin:/config
@@ -41,31 +41,27 @@ services:
 
   sonarr:
     <<: *common
-    profiles: [apps]
+    profiles: [sonarr]
     image: lscr.io/linuxserver/sonarr:4.0.9
     volumes:
       - ${CONFIG_ROOT}/sonarr:/config
       - ${DATA_ROOT}:/data
     ports:
       - "${BIND_IP}:8989:8989"
-    depends_on:
-      - transmission
 
   radarr:
     <<: *common
-    profiles: [apps]
+    profiles: [radarr]
     image: lscr.io/linuxserver/radarr:5.9.1
     volumes:
       - ${CONFIG_ROOT}/radarr:/config
       - ${DATA_ROOT}:/data
     ports:
       - "${BIND_IP}:7878:7878"
-    depends_on:
-      - transmission
 
   prowlarr:
     <<: *common
-    profiles: [apps]
+    profiles: [prowlarr]
     image: lscr.io/linuxserver/prowlarr:1.21.2
     volumes:
       - ${CONFIG_ROOT}/prowlarr:/config
@@ -74,7 +70,7 @@ services:
 
   flaresolverr:
     <<: *common
-    profiles: [apps]
+    profiles: [prowlarr]
     image: ghcr.io/flaresolverr/flaresolverr:v3.3.21
     environment:
       LOG_LEVEL: info
@@ -84,7 +80,7 @@ services:
 
   seerr:
     <<: *common
-    profiles: [apps]
+    profiles: [seerr]
     image: ghcr.io/seerr-team/seerr:v3.5.2
     environment:
       PUID: ${PUID}
@@ -144,7 +140,7 @@ services:
       - torrserver
 
   stream-bridge:
-    profiles: [apps]
+    profiles: [seerr]
     build:
       context: ./bridge
     restart: unless-stopped
@@ -161,5 +157,15 @@ services:
     ports:
       - "${BIND_IP}:8765:8765"
     depends_on:
-      - prowlarr
       - torrserver
+
+  installer:
+    build:
+      context: ./installer
+    image: torrserver-stream-installer
+    restart: unless-stopped
+    volumes:
+      - .:/stack
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "${BIND_IP}:8780:8780"
