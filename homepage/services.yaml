@@ -3,29 +3,12 @@
     - Seerr:
         icon: jellyseerr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:5055
-        description: Search and request
-        widget:
-          type: jellyseerr
-          url: http://seerr:5055
-          key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
+        description: Optional. ./up.sh --profile apps
 
     - Jellyfin:
         icon: jellyfin.png
         href: http://{{HOMEPAGE_VAR_HOST}}:8096
-        description: Library
-        widget:
-          type: customapi
-          url: http://jellyfin:8096/Items/Counts
-          method: GET
-          headers:
-            Authorization: 'MediaBrowser Token="{{HOMEPAGE_VAR_JELLYFIN_KEY}}"'
-          mappings:
-            - field: SeriesCount
-              label: Shows
-            - field: MovieCount
-              label: Movies
-            - field: EpisodeCount
-              label: Episodes
+        description: Optional. ./up.sh --profile apps
 
 - Stream:
     - TorrServer:
@@ -37,34 +20,19 @@
     - Sonarr:
         icon: sonarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:8989
-        description: TV
-        widget:
-          type: sonarr
-          url: http://sonarr:8989
-          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+        description: Optional. ./up.sh --profile apps
 
     - Radarr:
         icon: radarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:7878
-        description: Movies
-        widget:
-          type: radarr
-          url: http://radarr:7878
-          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+        description: Optional. ./up.sh --profile apps
 
     - Prowlarr:
         icon: prowlarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:9696
-        description: Indexers
-        widget:
-          type: prowlarr
-          url: http://prowlarr:9696
-          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+        description: Optional. ./up.sh --profile apps
 
     - Transmission:
         icon: transmission.png
         href: http://{{HOMEPAGE_VAR_HOST}}:9091
-        description: Downloads
-        widget:
-          type: transmission
-          url: http://transmission:9091
+        description: Optional. ./up.sh --profile apps

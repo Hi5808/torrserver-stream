@@ -1,5 +1,6 @@
 #!/bin/bash
-# Build TorrServer and the player proxy, and publish Homepage.
+# Build TorrServer, the player proxy, and Homepage.
+# Optional apps stay down unless this is called with --profile apps.
 set -euo pipefail
 cd "$(dirname "$0")"
 

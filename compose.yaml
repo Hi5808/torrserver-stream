@@ -13,6 +13,7 @@ x-common: &common
 services:
   transmission:
     <<: *common
+    profiles: [apps]
     image: lscr.io/linuxserver/transmission:4.0.6
     environment:
       PUID: ${PUID}
@@ -30,6 +31,7 @@ services:
 
   jellyfin:
     <<: *common
+    profiles: [apps]
     image: lscr.io/linuxserver/jellyfin:10.9.11
     volumes:
       - ${CONFIG_ROOT}/jellyfin:/config
@@ -39,6 +41,7 @@ services:
 
   sonarr:
     <<: *common
+    profiles: [apps]
     image: lscr.io/linuxserver/sonarr:4.0.9
     volumes:
       - ${CONFIG_ROOT}/sonarr:/config
@@ -50,6 +53,7 @@ services:
 
   radarr:
     <<: *common
+    profiles: [apps]
     image: lscr.io/linuxserver/radarr:5.9.1
     volumes:
       - ${CONFIG_ROOT}/radarr:/config
@@ -61,6 +65,7 @@ services:
 
   prowlarr:
     <<: *common
+    profiles: [apps]
     image: lscr.io/linuxserver/prowlarr:1.21.2
     volumes:
       - ${CONFIG_ROOT}/prowlarr:/config
@@ -69,6 +74,7 @@ services:
 
   flaresolverr:
     <<: *common
+    profiles: [apps]
     image: ghcr.io/flaresolverr/flaresolverr:v3.3.21
     environment:
       LOG_LEVEL: info
@@ -78,6 +84,7 @@ services:
 
   seerr:
     <<: *common
+    profiles: [apps]
     image: ghcr.io/seerr-team/seerr:v3.5.2
     environment:
       PUID: ${PUID}
@@ -137,6 +144,7 @@ services:
       - torrserver
 
   stream-bridge:
+    profiles: [apps]
     build:
       context: ./bridge
     restart: unless-stopped
