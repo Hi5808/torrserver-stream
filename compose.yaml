@@ -1,0 +1,32 @@
+# TorrServer stream only. The player proxy publishes the page.
+# TorrServer itself stays on the Compose network.
+
+name: torrserver-stream
+
+services:
+  torrserver:
+    build:
+      context: ./torrserver
+    image: torrserver-stream-torrserver:gst
+    restart: unless-stopped
+    environment:
+      TS_PORT: "8090"
+      TS_DONTKILL: "1"
+      TS_HTTPAUTH: "0"
+      TS_CONF_PATH: /opt/ts/config
+      TS_TORR_DIR: /opt/ts/torrents
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ${DATA_ROOT}/torrserver:/opt/ts
+
+  player-proxy:
+    build:
+      context: ./player-proxy
+    image: torrserver-stream-player-proxy
+    restart: unless-stopped
+    environment:
+      UPSTREAM: http://torrserver:8090
+    ports:
+      - "${BIND_IP}:8090:8090"
+    depends_on:
+      - torrserver
