@@ -1,0 +1,7 @@
+---
+title: TorrServer
+headerStyle: boxed
+layout:
+  Stream:
+    style: row
+    columns: 4

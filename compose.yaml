@@ -30,3 +30,18 @@ services:
       - "${BIND_IP}:8090:8090"
     depends_on:
       - torrserver
+
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.8.0
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-UTC}
+      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS}
+      HOMEPAGE_VAR_HOST: ${BIND_IP}
+    volumes:
+      - ${CONFIG_ROOT}/homepage:/app/config
+      - ${DATA_ROOT}:/data:ro
+    ports:
+      - "${BIND_IP}:7575:3000"

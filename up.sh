@@ -1,11 +1,11 @@
 #!/bin/bash
-# Build TorrServer and the player proxy, then publish the player on BIND_IP.
+# Build TorrServer and the player proxy, and publish Homepage.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 if [[ ! -f .env ]]; then
   cp .env.example .env
-  echo "Wrote .env. Set BIND_IP, then run ./up.sh again."
+  echo "Wrote .env. Set BIND_IP and HOMEPAGE_ALLOWED_HOSTS, then run ./up.sh again."
   exit 1
 fi
 
@@ -15,9 +15,14 @@ source .env
 set +a
 
 : "${BIND_IP:?Set BIND_IP in .env}"
+: "${CONFIG_ROOT:?Set CONFIG_ROOT in .env}"
 : "${DATA_ROOT:?Set DATA_ROOT in .env}"
 
-mkdir -p "$DATA_ROOT/torrserver"
+mkdir -p "$CONFIG_ROOT/homepage" "$DATA_ROOT/torrserver"
+if [[ ! -f "$CONFIG_ROOT/homepage/settings.yaml" ]]; then
+  cp -a homepage/. "$CONFIG_ROOT/homepage/"
+  echo "Seeded $CONFIG_ROOT/homepage from homepage/."
+fi
 
 docker compose \
   -f compose.yaml \

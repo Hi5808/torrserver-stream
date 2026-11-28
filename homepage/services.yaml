@@ -1,0 +1,6 @@
+---
+- Stream:
+    - TorrServer:
+        icon: mdi-play-circle-outline
+        href: http://{{HOMEPAGE_VAR_HOST}}:8090
+        description: Search every indexer and play.

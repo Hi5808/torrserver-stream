@@ -1,6 +1,6 @@
 # TorrServer stream
 
-TorrServer with its built-in player, and a proxy in front of it. This is the streaming half of [media-center-demo](https://github.com/Hi5808/media-center-demo). Sonarr, Radarr, Jellyfin, Seerr, Transmission, and Homepage are not here.
+TorrServer with its built-in player, a proxy in front of it, and a Homepage dashboard. This is the streaming half of [media-center-demo](https://github.com/Hi5808/media-center-demo). Sonarr, Radarr, Jellyfin, Seerr, and Transmission are not here.
 
 ## Run
 
@@ -10,7 +10,12 @@ Requires Docker Compose.
 ./up.sh
 ```
 
-The first run writes `.env` and stops. Set `BIND_IP` to the address browsers should use, then run `./up.sh` again. The player is `http://BIND_IP:8090/`. TorrServer is not published on its own port.
+The first run writes `.env` and stops. Set `BIND_IP`, and add that host with port `7575` to `HOMEPAGE_ALLOWED_HOSTS`, then run `./up.sh` again.
+
+- Homepage: `http://BIND_IP:7575/`
+- Player: `http://BIND_IP:8090/`
+
+TorrServer is not published on its own port. The dashboard card opens the player. The notes under the card explain **Open link** and **Play using VLC**. A **HUD** button in the footer switches the cyberpunk skin off and back on. Homepage is pinned to v2.8.0.
 
 `DATA_ROOT/torrserver` holds TorrServer config and the torrent list. The piece cache stays in RAM on the machine running this compose. `UseDisk` stays off.
 
