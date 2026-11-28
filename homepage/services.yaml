@@ -1,14 +1,9 @@
 ---
 - Watch:
-    - Seerr:
-        icon: jellyseerr.png
+    - Watch:
+        icon: mdi-television-play
         href: http://{{HOMEPAGE_VAR_HOST}}:5055
-        description: Search and request
-
-    - Jellyfin:
-        icon: jellyfin.png
-        href: http://{{HOMEPAGE_VAR_HOST}}:8096
-        description: Library
+        description: Seerr, Sonarr, Radarr, Prowlarr, Transmission, and Jellyfin
 
 - Stream:
     - TorrServer:

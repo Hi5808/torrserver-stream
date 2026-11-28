@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Start one optional app. Prowlarr also starts FlareSolverr."""
+"""Start the Watch pipeline, or report that it is running."""
 
 import json
 import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SETS = {
-    "seerr": ["seerr"],
-    "jellyfin": ["jellyfin"],
-    "sonarr": ["sonarr"],
-    "radarr": ["radarr"],
-    "prowlarr": ["prowlarr", "flaresolverr"],
-    "transmission": ["transmission"],
+    "watch": [
+        "seerr",
+        "jellyfin",
+        "sonarr",
+        "radarr",
+        "prowlarr",
+        "flaresolverr",
+        "transmission",
+    ],
 }
 
 PROFILES = list(SETS)

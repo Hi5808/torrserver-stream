@@ -83,12 +83,7 @@
   }
 
   var OPTIONAL = {
-    Seerr: "seerr",
-    Jellyfin: "jellyfin",
-    Sonarr: "sonarr",
-    Radarr: "radarr",
-    Prowlarr: "prowlarr",
-    Transmission: "transmission",
+    Watch: "watch",
   };
 
   function installerBase() {

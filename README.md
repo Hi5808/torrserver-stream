@@ -15,16 +15,7 @@ The first run writes `.env` and stops. Set `BIND_IP`, and add that host with por
 - Homepage: `http://BIND_IP:7575/`
 - Player: `http://BIND_IP:8090/`
 
-Each other card has an Install button. That starts only that app:
-
-- Seerr `:5055`
-- Jellyfin `:8096`
-- Sonarr `:8989`
-- Radarr `:7878`
-- Prowlarr `:9696`. This also starts FlareSolverr on `:8191`.
-- Transmission `:9091`
-
-The same step from a shell is `./up.sh --profile seerr`, with the profile name of that one app.
+The Watch card has one Install button. It starts the download pipeline: Seerr `:5055`, Sonarr `:8989`, Radarr `:7878`, Prowlarr `:9696`, FlareSolverr `:8191`, Transmission `:9091`, and Jellyfin `:8096`. The Library cards open those apps after that. The shell command is `./up.sh --profile watch`.
 
 TorrServer is not published on its own port. The dashboard card opens the player. The notes under the card explain **Open link** and **Play using VLC**. A **HUD** button in the footer switches the cyberpunk skin off and back on. Homepage is pinned to v2.8.0.
 
