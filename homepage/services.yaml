@@ -2,13 +2,30 @@
 - Watch:
     - Seerr:
         icon: jellyseerr.png
-        href: https://github.com/Hi5808/media-center-demo
-        description: Install from the media-center-demo repo.
+        href: http://{{HOMEPAGE_VAR_HOST}}:5055
+        description: Search and request
+        widget:
+          type: jellyseerr
+          url: http://seerr:5055
+          key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
 
     - Jellyfin:
         icon: jellyfin.png
-        href: https://github.com/Hi5808/media-center-demo
-        description: Install from the media-center-demo repo.
+        href: http://{{HOMEPAGE_VAR_HOST}}:8096
+        description: Library
+        widget:
+          type: customapi
+          url: http://jellyfin:8096/Items/Counts
+          method: GET
+          headers:
+            Authorization: 'MediaBrowser Token="{{HOMEPAGE_VAR_JELLYFIN_KEY}}"'
+          mappings:
+            - field: SeriesCount
+              label: Shows
+            - field: MovieCount
+              label: Movies
+            - field: EpisodeCount
+              label: Episodes
 
 - Stream:
     - TorrServer:
@@ -19,20 +36,35 @@
 - Library:
     - Sonarr:
         icon: sonarr.png
-        href: https://github.com/Hi5808/media-center-demo
-        description: Install from the media-center-demo repo.
+        href: http://{{HOMEPAGE_VAR_HOST}}:8989
+        description: TV
+        widget:
+          type: sonarr
+          url: http://sonarr:8989
+          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
 
     - Radarr:
         icon: radarr.png
-        href: https://github.com/Hi5808/media-center-demo
-        description: Install from the media-center-demo repo.
+        href: http://{{HOMEPAGE_VAR_HOST}}:7878
+        description: Movies
+        widget:
+          type: radarr
+          url: http://radarr:7878
+          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
 
     - Prowlarr:
         icon: prowlarr.png
-        href: https://github.com/Hi5808/media-center-demo
-        description: Install from the media-center-demo repo.
+        href: http://{{HOMEPAGE_VAR_HOST}}:9696
+        description: Indexers
+        widget:
+          type: prowlarr
+          url: http://prowlarr:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
 
     - Transmission:
         icon: transmission.png
-        href: https://github.com/Hi5808/media-center-demo
-        description: Install from the media-center-demo repo.
+        href: http://{{HOMEPAGE_VAR_HOST}}:9091
+        description: Downloads
+        widget:
+          type: transmission
+          url: http://transmission:9091

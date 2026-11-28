@@ -18,7 +18,7 @@ set +a
 : "${CONFIG_ROOT:?Set CONFIG_ROOT in .env}"
 : "${DATA_ROOT:?Set DATA_ROOT in .env}"
 
-mkdir -p "$CONFIG_ROOT/homepage" "$DATA_ROOT/torrserver"
+mkdir -p "$CONFIG_ROOT/homepage" "$DATA_ROOT/torrserver" state
 if [[ ! -f "$CONFIG_ROOT/homepage/settings.yaml" ]]; then
   cp -a homepage/. "$CONFIG_ROOT/homepage/"
   echo "Seeded $CONFIG_ROOT/homepage from homepage/."
