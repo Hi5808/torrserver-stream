@@ -17,7 +17,7 @@ The first run writes `.env` and stops. Set `BIND_IP`, and add that host with por
 
 Each other card has an Install button. That starts only that app:
 
-- Seerr `:5055`. This also starts the stream bridge, which is not a card. The bridge is what hands a Seerr request to TorrServer. It searches through Prowlarr, so Prowlarr has to be installed too before a request can stream.
+- Seerr `:5055`. This also starts Prowlarr, FlareSolverr, and the stream bridge. The bridge is not a card. An approved Seerr request is sent to the bridge, the bridge searches Prowlarr, and the chosen magnet is added to TorrServer. The Install button points Seerr's webhook at the bridge and gives the bridge Prowlarr's API key.
 - Jellyfin `:8096`
 - Sonarr `:8989`
 - Radarr `:7878`

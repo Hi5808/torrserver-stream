@@ -61,7 +61,7 @@ services:
 
   prowlarr:
     <<: *common
-    profiles: [prowlarr]
+    profiles: [prowlarr, seerr]
     image: lscr.io/linuxserver/prowlarr:1.21.2
     volumes:
       - ${CONFIG_ROOT}/prowlarr:/config
@@ -70,7 +70,7 @@ services:
 
   flaresolverr:
     <<: *common
-    profiles: [prowlarr]
+    profiles: [prowlarr, seerr]
     image: ghcr.io/flaresolverr/flaresolverr:v3.3.21
     environment:
       LOG_LEVEL: info
