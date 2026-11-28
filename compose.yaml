@@ -61,7 +61,7 @@ services:
 
   prowlarr:
     <<: *common
-    profiles: [prowlarr, seerr]
+    profiles: [prowlarr]
     image: lscr.io/linuxserver/prowlarr:1.21.2
     volumes:
       - ${CONFIG_ROOT}/prowlarr:/config
@@ -70,7 +70,7 @@ services:
 
   flaresolverr:
     <<: *common
-    profiles: [prowlarr, seerr]
+    profiles: [prowlarr]
     image: ghcr.io/flaresolverr/flaresolverr:v3.3.21
     environment:
       LOG_LEVEL: info
@@ -136,26 +136,6 @@ services:
       UPSTREAM: http://torrserver:8090
     ports:
       - "${BIND_IP}:8090:8090"
-    depends_on:
-      - torrserver
-
-  stream-bridge:
-    profiles: [seerr]
-    build:
-      context: ./bridge
-    restart: unless-stopped
-    environment:
-      PROWLARR_URL: http://prowlarr:9696
-      PROWLARR_API_KEY: ${PROWLARR_API_KEY:-}
-      TORRSERVER_URL: http://torrserver:8090
-      BRIDGE_BIND: 0.0.0.0
-      BRIDGE_PORT: "8765"
-      STATE_PATH: /state/state.json
-      TZ: ${TZ}
-    volumes:
-      - ./state:/state
-    ports:
-      - "${BIND_IP}:8765:8765"
     depends_on:
       - torrserver
 
