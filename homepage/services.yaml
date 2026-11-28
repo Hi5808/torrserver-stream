@@ -1,6 +1,38 @@
 ---
+- Watch:
+    - Seerr:
+        icon: jellyseerr.png
+        href: https://github.com/Hi5808/media-center-demo
+        description: Install from the media-center-demo repo.
+
+    - Jellyfin:
+        icon: jellyfin.png
+        href: https://github.com/Hi5808/media-center-demo
+        description: Install from the media-center-demo repo.
+
 - Stream:
     - TorrServer:
         icon: mdi-play-circle-outline
         href: http://{{HOMEPAGE_VAR_HOST}}:8090
         description: Search every indexer and play.
+
+- Library:
+    - Sonarr:
+        icon: sonarr.png
+        href: https://github.com/Hi5808/media-center-demo
+        description: Install from the media-center-demo repo.
+
+    - Radarr:
+        icon: radarr.png
+        href: https://github.com/Hi5808/media-center-demo
+        description: Install from the media-center-demo repo.
+
+    - Prowlarr:
+        icon: prowlarr.png
+        href: https://github.com/Hi5808/media-center-demo
+        description: Install from the media-center-demo repo.
+
+    - Transmission:
+        icon: transmission.png
+        href: https://github.com/Hi5808/media-center-demo
+        description: Install from the media-center-demo repo.

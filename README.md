@@ -1,6 +1,6 @@
 # TorrServer stream
 
-TorrServer with its built-in player, a proxy in front of it, and a Homepage dashboard. This is the streaming half of [media-center-demo](https://github.com/Hi5808/media-center-demo). Sonarr, Radarr, Jellyfin, Seerr, and Transmission are not here.
+TorrServer with its built-in player, a proxy in front of it, and a Homepage dashboard. This is the streaming half of [media-center-demo](https://github.com/Hi5808/media-center-demo). Seerr, Jellyfin, Sonarr, Radarr, Prowlarr, and Transmission are cards on the dashboard and open that repo to be installed. They do not run in this compose.
 
 ## Run
 

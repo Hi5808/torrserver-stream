@@ -2,6 +2,12 @@
 title: TorrServer
 headerStyle: boxed
 layout:
+  Watch:
+    style: row
+    columns: 4
   Stream:
+    style: row
+    columns: 4
+  Library:
     style: row
     columns: 4
