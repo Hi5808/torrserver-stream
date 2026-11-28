@@ -3,13 +3,18 @@
     - Watch:
         icon: mdi-television-play
         href: http://{{HOMEPAGE_VAR_HOST}}:5055
-        description: Seerr, Sonarr, Radarr, Prowlarr, Transmission, and Jellyfin
+        description: Seerr, Sonarr, Radarr, Transmission, and Jellyfin
 
 - Stream:
     - TorrServer:
         icon: mdi-play-circle-outline
         href: http://{{HOMEPAGE_VAR_HOST}}:8090
         description: Search every indexer and play.
+
+    - Prowlarr:
+        icon: prowlarr.png
+        href: http://{{HOMEPAGE_VAR_HOST}}:9696
+        description: Indexers
 
 - Library:
     - Sonarr:
@@ -21,11 +26,6 @@
         icon: radarr.png
         href: http://{{HOMEPAGE_VAR_HOST}}:7878
         description: Movies
-
-    - Prowlarr:
-        icon: prowlarr.png
-        href: http://{{HOMEPAGE_VAR_HOST}}:9696
-        description: Indexers
 
     - Transmission:
         icon: transmission.png

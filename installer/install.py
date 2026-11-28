@@ -11,8 +11,6 @@ SETS = {
         "jellyfin",
         "sonarr",
         "radarr",
-        "prowlarr",
-        "flaresolverr",
         "transmission",
     ],
 }

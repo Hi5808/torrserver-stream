@@ -1,6 +1,6 @@
 #!/bin/bash
-# Build TorrServer, the player proxy, Homepage, and the per-card installer.
-# Optional apps stay down until a card's Install button starts that one app.
+# Start TorrServer, its player, Prowlarr, and Homepage.
+# The Watch card installs the download pipeline later.
 set -euo pipefail
 cd "$(dirname "$0")"
 

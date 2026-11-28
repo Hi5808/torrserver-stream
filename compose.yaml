@@ -59,25 +59,6 @@ services:
     ports:
       - "${BIND_IP}:7878:7878"
 
-  prowlarr:
-    <<: *common
-    profiles: [watch]
-    image: lscr.io/linuxserver/prowlarr:1.21.2
-    volumes:
-      - ${CONFIG_ROOT}/prowlarr:/config
-    ports:
-      - "${BIND_IP}:9696:9696"
-
-  flaresolverr:
-    <<: *common
-    profiles: [watch]
-    image: ghcr.io/flaresolverr/flaresolverr:v3.3.21
-    environment:
-      LOG_LEVEL: info
-      TZ: ${TZ}
-    ports:
-      - "${BIND_IP}:8191:8191"
-
   seerr:
     <<: *common
     profiles: [watch]
@@ -138,6 +119,35 @@ services:
       - "${BIND_IP}:8090:8090"
     depends_on:
       - torrserver
+
+  prowlarr:
+    <<: *common
+    image: lscr.io/linuxserver/prowlarr:1.21.2
+    volumes:
+      - ${CONFIG_ROOT}/prowlarr:/config
+    ports:
+      - "${BIND_IP}:9696:9696"
+
+  flaresolverr:
+    <<: *common
+    image: ghcr.io/flaresolverr/flaresolverr:v3.3.21
+    environment:
+      LOG_LEVEL: info
+      TZ: ${TZ}
+    ports:
+      - "${BIND_IP}:8191:8191"
+
+  indexer-seed:
+    build:
+      context: ./seed
+    image: torrserver-stream-indexer-seed
+    restart: on-failure
+    depends_on:
+      - prowlarr
+      - flaresolverr
+      - torrserver
+    volumes:
+      - ${CONFIG_ROOT}/prowlarr:/prowlarr:ro
 
   installer:
     build:
