@@ -141,7 +141,7 @@ services:
     build:
       context: ./seed
     image: torrserver-stream-indexer-seed
-    restart: on-failure
+    restart: "no"
     depends_on:
       - prowlarr
       - flaresolverr

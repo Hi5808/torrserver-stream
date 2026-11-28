@@ -59,12 +59,13 @@ def api_key():
     raise RuntimeError("Prowlarr did not write an API key")
 
 
-def prowlarr(key, path, method="GET", body=None):
+def prowlarr(key, path, method="GET", body=None, timeout=120):
     return request(
         PROWLARR + path,
         method=method,
         body=body,
         headers={"X-Api-Key": key},
+        timeout=timeout,
     )
 
 
@@ -121,11 +122,11 @@ def add_indexers(key, tag_id):
         if name in FLARE:
             schema["tags"] = [tag_id]
         try:
-            prowlarr(key, "/api/v1/indexer?forceSave=true", "POST", schema)
-            print(f"added {schema.get('name') or name}")
-        except RuntimeError as exc:
+            prowlarr(key, "/api/v1/indexer?forceSave=true", "POST", schema, timeout=300)
+            print(f"added {schema.get('name') or name}", flush=True)
+        except (RuntimeError, TimeoutError, urllib.error.URLError) as exc:
             failed.append(name)
-            print(f"failed {name}: {exc}")
+            print(f"failed {name}: {exc}", flush=True)
     return failed
 
 
