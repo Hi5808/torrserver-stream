@@ -22,12 +22,12 @@ INDEXERS = [
     "nyaasi",
     "rutor",
     "thepiratebay",
-    "torrentdownloads",
-    "torrentproject2",
+    "linuxtracker",
+    "uindex",
     "yts",
 ]
 # These sites sit behind Cloudflare.
-FLARE = {"1337x", "eztv", "kickasstorrents-ws", "torrentdownloads"}
+FLARE = {"1337x", "eztv", "kickasstorrents-ws"}
 
 
 def request(url, method="GET", body=None, headers=None, timeout=120):

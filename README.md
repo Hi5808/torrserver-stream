@@ -15,7 +15,7 @@ The first run writes `.env` and stops. Set `BIND_IP`, and add that host with por
 - Homepage: `http://BIND_IP:7575/`
 - Player: `http://BIND_IP:8090/`
 
-Prowlarr is at `http://BIND_IP:9696/`. The seed adds 1337x, EZTV, kickasstorrents.ws, LimeTorrents, Nyaa.si, RuTor, The Pirate Bay, Torrent Downloads, TorrentProject2, and YTS. 1337x, EZTV, kickasstorrents.ws, and Torrent Downloads go through FlareSolverr.
+Prowlarr is at `http://BIND_IP:9696/`. The seed adds 1337x, EZTV, kickasstorrents.ws, LimeTorrents, LinuxTracker, Nyaa.si, RuTor, The Pirate Bay, Uindex, and YTS. 1337x, EZTV, and kickasstorrents.ws go through FlareSolverr. FlareSolverr is v3.5.2.
 
 The Watch card installs Seerr `:5055`, Sonarr `:8989`, Radarr `:7878`, Transmission `:9091`, and Jellyfin `:8096`. From a shell that is `./up.sh --profile watch`. The Library cards open those apps after they are installed.
 
